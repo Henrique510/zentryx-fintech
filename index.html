@@ -5,14 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zentryx - Dashboard</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="icon" href="imagens/logo.png" type="image/x-icon"
+    <link rel="icon" href="imagens/logo.png" type="image/x-icon">
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="overflow-x-hidden md:overflow-hidden bg-[#ededed]">
 
     <div class="flex flex-col md:flex-row h-screen w-screen overflow-hidden relative">
         
-        <!-- Header Fixo Mobile (Logo + Hambúrguer) -->
         <header class="md:hidden fixed top-0 left-0 right-0 h-16 bg-[#1e1e1e] flex items-center justify-between px-4 z-50 border-b border-zinc-800 shadow-md">
             <div class="h-10 flex items-center">
                 <img src="imagens/logo.png" class="h-full w-auto object-contain" alt="Zentryx Logo">
@@ -24,17 +23,13 @@
             </button>
         </header>
 
-        <!-- Overlay esmaecido quando o menu abre -->
         <div id="overlay" class="md:hidden fixed inset-0 bg-black/50 z-30 hidden transition-opacity duration-300"></div>
 
-        <!-- Sidebar (Menu Lateral) -->
         <aside id="sidebar" class="fixed md:static inset-y-0 left-0 w-64 bg-[#1e1e1e] text-gray-400 flex flex-col justify-between p-4 shrink-0 transform -translate-x-full md:translate-x-0 transition-transform duration-300 z-40 shadow-2xl md:shadow-none">
             <div>
-                <!-- Topo da Sidebar: Só mostra a logo no Desktop. No mobile, vira um container apenas para o botão fechar -->
                 <div class="px-2 py-4 mb-4 flex items-center justify-between md:h-24">
                     <img src="imagens/logo.png" class="hidden md:block w-auto h-auto max-h-20 object-left scale-110 origin-left" alt="Zentryx Logo">
                     
-                    <!-- Botão fechar (X) - Alinhado à direita no mobile -->
                     <button id="closeBtn" class="md:hidden text-gray-400 hover:text-white p-1 ml-auto cursor-pointer">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -77,7 +72,6 @@
             </div>
         </aside>
 
-        <!-- Conteúdo Principal -->
         <main class="flex-1 p-4 md:p-6 space-y-6 h-full overflow-y-auto pt-24 md:pt-6">
             
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -90,7 +84,6 @@
                 </button>
             </div>
 
-            <!-- Grid de Cards de KPIs -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
                 
                 <div class="bg-white rounded-2xl overflow-hidden flex flex-col justify-between pt-5 shadow-xs">
@@ -141,10 +134,8 @@
 
             </div>
 
-            <!-- Gráficos, Tabelas de Transações e Ativos -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 
-                <!-- Coluna 1: Balanço e Categoria -->
                 <div class="space-y-5">
                     <div class="bg-white p-5 rounded-2xl shadow-xs">
                         <h4 class="text-xs font-bold text-[#1e1e1e] mb-4">Balanço Mensal</h4>
@@ -168,10 +159,10 @@
                         <h4 class="text-xs font-bold text-[#1e1e1e] mb-4">Gasto por categoria</h4>
                         <div class="flex items-center justify-between gap-4">
                             <div class="relative w-24 h-24">
-                                <svg class="w-full h-full transform -rotate-90" viewBox="0 0 32 32">
-                                    <circle class="donut-bg" cx="16" cy="16" r="12"></circle>
-                                    <circle class="donut-segment-1" cx="16" cy="16" r="12"></circle>
-                                    <circle class="donut-segment-2" cx="16" cy="16" r="12"></circle>
+                                <svg class="w-full h-full transform -rotate-90 fill-none" viewBox="0 0 32 32">
+                                    <circle class="stroke-gray-100" cx="16" cy="16" r="12" stroke-width="3"></circle>
+                                    <circle class="stroke-[#24927d]" cx="16" cy="16" r="12" stroke-width="3" stroke-dasharray="65 100" stroke-dashoffset="0"></circle>
+                                    <circle class="stroke-[#0a4d3c]" cx="16" cy="16" r="12" stroke-width="3" stroke-dasharray="20 100" stroke-dashoffset="-65"></circle>
                                 </svg>
                                 <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
                                     <p class="text-[8px] text-gray-400 font-bold uppercase">Despesas</p>
@@ -187,7 +178,6 @@
                     </div>
                 </div>
 
-                <!-- Coluna 2: Últimas Transações completas -->
                 <div class="bg-white p-5 rounded-2xl shadow-xs flex flex-col justify-between">
                     <div>
                         <h4 class="text-xs font-bold text-[#1e1e1e] mb-4">Últimas transações</h4>
@@ -264,14 +254,13 @@
                     </div>
                 </div>
 
-                <!-- Coluna 3: Ativos em Destaque completos -->
                 <div class="bg-white p-5 rounded-2xl shadow-xs flex flex-col justify-between">
                     <div>
                         <h4 class="text-xs font-bold text-[#1e1e1e] mb-4">Ativos em destaque</h4>
                         <div class="space-y-3.5">
                             <div class="flex items-center justify-between text-xs">
                                 <div class="flex items-center gap-3">
-                                    <img src="imagens/petrobras.svg" class="w-6 h-6 rounded" alt="">
+                                    <img src="imagens/petrobras.svg" class="w-6 h-6 object-contain rounded" alt="">
                                     <div>
                                         <p class="font-extrabold text-gray-800">PETR4</p>
                                         <p class="text-[10px] text-gray-400">Ações</p>
@@ -284,7 +273,7 @@
                             </div>
                             <div class="flex items-center justify-between text-xs">
                                 <div class="flex items-center gap-3">
-                                    <img src="imagens/Vale.png" class="w-6 h-6 rounded" alt="">
+                                    <img src="imagens/Vale.png" class="w-6 h-6 object-contain rounded" alt="">
                                     <div>
                                         <p class="font-extrabold text-gray-800">VALE3</p>
                                         <p class="text-[10px] text-gray-400">Ações</p>
@@ -297,7 +286,7 @@
                             </div>
                             <div class="flex items-center justify-between text-xs">
                                 <div class="flex items-center gap-3">
-                                    <img src="imagens/GPA.png" class="w-6 h-6 rounded" alt="GPA">
+                                    <img src="imagens/GPA.png" class="w-6 h-6 object-contain rounded bg-gray-50 p-0.5 border border-gray-100" alt="GPA">
                                     <div>
                                         <p class="font-extrabold text-gray-800">PCAR3</p>
                                         <p class="text-[10px] text-gray-400">Ações</p>
@@ -310,7 +299,7 @@
                             </div>
                             <div class="flex items-center justify-between text-xs">
                                 <div class="flex items-center gap-3">
-                                    <img src="imagens/tesouro.png" class="w-6 h-6 rounded" alt="">
+                                    <img src="imagens/tesouro.png" class="w-6 h-6 object-contain rounded" alt="">
                                     <div>
                                         <p class="font-extrabold text-gray-800">Tesouro selic</p>
                                         <p class="text-[10px] text-gray-400">Títulos</p>
@@ -323,7 +312,7 @@
                             </div>
                             <div class="flex items-center justify-between text-xs">
                                 <div class="flex items-center gap-3">
-                                    <img src="imagens/Bitcoin.png" class="w-6 h-6 rounded" alt="">
+                                    <img src="imagens/Bitcoin.png" class="w-6 h-6 object-contain rounded" alt="">
                                     <div>
                                         <p class="font-extrabold text-gray-800">Bitcoin (BTC)</p>
                                         <p class="text-[10px] text-gray-400">Cripto</p>
